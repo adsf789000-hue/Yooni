@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비비드유니 지속가능한 홈트 &amp; 스트레칭 노트</title>
+<style>
+:root {
+  --bg: #FADCE4;
+  --dot: rgba(200, 55, 102, 0.12);
+  --surface: #FFFFFF;
+  --surface-soft: #FFF5F8;
+  --ink: #24191D;
+  --ink-muted: #6C565E;
+  --line: rgba(36, 25, 29, 0.1);
+  --pink: #E84A7F;
+  --pink-soft: #FCE5ED;
+  --mint: #1A8762;
+  --mint-bg: #E6F8F0;
+  --mint-border: rgba(26, 135, 98, 0.25);
+  --lemon-bg: #FFF9D2;
+  --lemon-border: rgba(196, 148, 12, 0.28);
+  --lemon-ink: #8E6400;
+  --lav-bg: #F1EBFE;
+  --lav-border: rgba(114, 72, 185, 0.24);
+  --lav-ink: #6B3FB8;
+  --peach-bg: #FFF0E4;
+  --peach-border: rgba(196, 97, 24, 0.24);
+  --peach-ink: #B35514;
+  --shadow: 0 3px 12px rgba(145, 48, 82, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #26171E;
+    --dot: rgba(242, 114, 155, 0.12);
+    --surface: #33212A;
+    --surface-soft: #3D2832;
+    --ink: #FAF2F5;
+    --ink-muted: #C7B0B9;
+    --line: rgba(250, 242, 245, 0.14);
+    --pink: #F4729E;
+    --pink-soft: rgba(244, 114, 158, 0.18);
+    --mint: #5CE0B1;
+    --mint-bg: #1D332B;
+    --mint-border: rgba(92, 224, 177, 0.26);
+    --lemon-bg: #35301D;
+    --lemon-border: rgba(247, 212, 105, 0.26);
+    --lemon-ink: #F7D469;
+    --lav-bg: #282138;
+    --lav-border: rgba(196, 167, 250, 0.26);
+    --lav-ink: #C4A7FA;
+    --peach-bg: #38251B;
+    --peach-border: rgba(240, 156, 94, 0.26);
+    --peach-ink: #F09C5E;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 84px);
+}
+
+/* Hero Summary Card */
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.hero-sub {
+  margin: 2px 0 0;
+  font-family: 'Gaegu', 'Pretendard', sans-serif;
+  font-size: 16px;
+  color: var(--ink-muted);
+}
+
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pill-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+}
+.pill-stat.is-mint { background: var(--mint-bg); color: var(--mint); border-color: var(--mint-border); }
+.pill-stat.is-peach { background: var(--peach-bg); color: var(--peach-ink); border-color: var(--peach-border); }
+.pill-stat.is-lemon { background: var(--lemon-bg); color: var(--lemon-ink); border-color: var(--lemon-border); }
+.pill-stat.is-lav { background: var(--lav-bg); color: var(--lav-ink); border-color: var(--lav-border); }
+
+.hero-goal-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.d-badge {
+  background: #3B82F6;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.goal-title { font-size: 13px; font-weight: 700; flex: 1; }
+.goal-prog { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+
+/* 5-Tab Icon Nav Bar (like 시윤이 쑥쑥 노트) */
+.icon-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 5px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.nav-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 13px;
+  min-height: 54px;
+  padding: 6px 2px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: 'Pretendard', sans-serif;
+}
+.nav-btn .nav-ico { font-size: 18px; line-height: 1; }
+.nav-btn .nav-lbl { font-size: 11px; font-weight: 700; }
+.nav-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.panel[hidden] { display: none; }
+
+/* 2x2 Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bento-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bento-card.clickable { cursor: pointer; }
+.bento-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.bento-big {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.bento-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.prog-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--pink);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+.mini-chip-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.mini-chip-btn.active {
+  background: var(--pink);
+  color: #FFFFFF;
+  border-color: var(--pink);
+}
+
+/* Inline Timer Box */
+.timer-box {
+  background: var(--surface);
+  border: 1px solid var(--pink);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.timer-box[hidden] { display: none; }
+.timer-clock { font-family: 'Barlow Condensed', 'Pretendard', sans-serif; font-size: 26px; font-weight: 700; color: var(--pink); }
+
+/* Date Navigator Bar */
+.date-nav {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+}
+.date-arrow {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  color: var(--ink);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.date-label { font-size: 15px; font-weight: 800; }
+
+/* Filter Chips */
+.chip-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 10px;
+}
+.chip-btn {
+  appearance: none;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Week & Level Controls */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 8px;
+}
+@media (min-width: 600px) {
+  .week-strip { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+.week-pill {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.week-pill.active {
+  background: var(--pink);
+  color: #FFFFFF;
+  border-color: var(--pink);
+}
+
+.level-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.level-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 38px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+.level-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Colored Note Cards (Mint / Lemon / Lavender / Peach) */
+.cards-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 700px) {
+  .cards-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.note-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.note-card[hidden] { display: none; }
+.note-card.card-mint { background: var(--mint-bg); border-color: var(--mint-border); }
+.note-card.card-lemon { background: var(--lemon-bg); border-color: var(--lemon-border); }
+.note-card.card-lavender { background: var(--lav-bg); border-color: var(--lav-border); }
+.note-card.card-peach { background: var(--peach-bg); border-color: var(--peach-border); }
+
+.note-card.is-done {
+  box-shadow: 0 0 0 2px var(--pink), var(--shadow);
+}
+
+.note-card-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.note-card-art {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.note-card-info { flex: 1; min-width: 0; }
+.note-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+.ntag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .ntag { background: rgba(0, 0, 0, 0.25); }
+}
+
+.note-card-title { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.note-card-desc { margin: 3px 0 0; font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+
+@keyframes stampPop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+.check-btn {
+  appearance: none;
+  flex-shrink: 0;
+  min-width: 52px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+}
+.check-btn .check-heart { font-size: 15px; line-height: 1; color: var(--ink-muted); }
+.note-card.is-done .check-btn {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #FFFFFF;
+  animation: stampPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.note-card.is-done .check-btn .check-heart { color: #FFFFFF; }
+
+.note-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+
+.yt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+.done-stamp-label { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+.note-card.is-done .done-stamp-label { color: var(--pink); }
+
+/* Calendar Tab */
+.cal-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.cal-weekdays, .cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.cal-weekdays div { font-size: 12px; font-weight: 700; color: var(--ink-muted); padding: 4px 0; }
+.cal-day {
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+}
+.cal-day.is-today { border-color: var(--pink); }
+.cal-day.has-done { background: var(--mint-bg); color: var(--mint); }
+.cal-day-cnt { font-size: 10px; font-weight: 800; }
+
+.week-timetable {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.tt-col {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 6px 3px;
+  text-align: center;
+  font-size: 11px;
+}
+.tt-col.is-today {
+  background: var(--lemon-bg);
+  border-color: var(--lemon-border);
+}
+.tt-day { font-weight: 800; margin-bottom: 4px; }
+.tt-theme { font-size: 10px; color: var(--ink-muted); line-height: 1.3; }
+
+/* 20-Slot Stamp Board (성실상) */
+.stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.stamp-slot {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  border: 1.5px dashed var(--line);
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.stamp-slot.is-gift { background: var(--lemon-bg); border-color: var(--lemon-border); }
+.stamp-slot.filled {
+  border-style: solid;
+  border-color: var(--pink);
+  background: var(--pink-soft);
+  color: var(--pink);
+}
+.stamp-slot .slot-ico { font-size: 20px; }
+.stamp-slot .slot-sub { font-size: 10px; }
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.award-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  opacity: 0.55;
+}
+.award-card.unlocked {
+  opacity: 1;
+  background: var(--lemon-bg);
+  border-color: var(--lemon-border);
+}
+
+/* Log / Memo Tab */
+.memo-form {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.memo-input {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0 12px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+.memo-save {
+  appearance: none;
+  border: 0;
+  background: var(--pink);
+  color: #FFFFFF;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.memo-item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.cute-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 22px);
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 999;
+}
+.cute-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Hero Summary Card -->
+  <section class="hero-card">
+    <div class="hero-top">
+      <div class="hero-icon" style="display:grid;place-items:center;font-size:28px;background:var(--pink-soft);border-radius:14px;flex-shrink:0;">🧘‍♀️</div>
+      <div>
+        <h1 class="hero-title">🎀 지속가능한 홈트 &amp; 스트레칭</h1>
+        <p class="hero-sub">오늘도 나답게, 콕 눌러서 날짜별로 기록해요!</p>
+      </div>
+    </div>
+
+    <div class="hero-badges">
+      <span class="pill-stat is-mint" id="heroTodayBadge">✓ 오늘 · 0개</span>
+      <span class="pill-stat is-peach" id="heroStreakBadge">🔥 연속 0일째 도전</span>
+      <span class="pill-stat is-lemon" id="heroFocusBadge">상체·하체 0회</span>
+      <span class="pill-stat is-lav" id="heroQuickBadge">5분 틈새 0회</span>
+    </div>
+
+    <div class="hero-goal-bar" id="heroGoalBar">
+      <span class="d-badge" id="dDayBadge">8주 챌린지</span>
+      <span class="goal-title">8주 홈트 마스터하기</span>
+      <span class="goal-prog" id="heroGoalProg">0 / 56일 ▸</span>
+    </div>
+  </section>
+
+  <!-- 5-Tab Icon Bar -->
+  <nav class="icon-nav" role="tablist" aria-label="메인 탭">
+    <button type="button" class="nav-btn active" data-nav="today" role="tab" aria-selected="true">
+      <span class="nav-ico">📝</span><span class="nav-lbl">오늘</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="cal" role="tab" aria-selected="false">
+      <span class="nav-ico">📅</span><span class="nav-lbl">달력</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="board" role="tab" aria-selected="false">
+      <span class="nav-ico">🎬</span><span class="nav-lbl">8주 보드</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="award" role="tab" aria-selected="false">
+      <span class="nav-ico">🏆</span><span class="nav-lbl">성실상</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="memo" role="tab" aria-selected="false">
+      <span class="nav-ico">📸</span><span class="nav-lbl">눈바디</span>
+    </button>
+  </nav>
+
+  <!-- PANEL 1: TODAY -->
+  <section class="panel" data-panel="today">
+    <div class="bento-grid">
+      <div class="bento-card">
+        <div class="bento-head">
+          <span>🎯 오늘 목표</span>
+          <button type="button" class="mini-chip-btn" id="timerToggleBtn">⏱️ 타이머</button>
+        </div>
+        <div class="bento-big" id="todayGoalText">0 / 2개 (0%)</div>
+        <div class="prog-track"><div class="prog-fill" id="todayProgFill"></div></div>
+      </div>
+
+      <div class="bento-card">
+        <div class="bento-head">
+          <span id="bentoDayTitle">📅 오늘 루틴</span>
+        </div>
+        <div class="bento-big" id="bentoDayTheme">주말 스트레칭</div>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button type="button" class="mini-chip-btn" id="btnOneOnly">⚡ 딱 1개</button>
+          <button type="button" class="mini-chip-btn" id="btnRestDay">🌿 쉬는 날</button>
+        </div>
+      </div>
+
+      <div class="bento-card clickable" id="goAwardCard">
+        <div class="bento-head"><span>🏆 성실상 도장</span><span>▸</span></div>
+        <div class="bento-big" id="bentoStampText">0 / 20칸 (1판)</div>
+        <div class="bento-sub" id="bentoTotalDays">총 0일 운동했어요</div>
+      </div>
+
+      <div class="bento-card clickable" id="goCalCard">
+        <div class="bento-head"><span>📊 누적 완료</span><span>▸</span></div>
+        <div class="bento-big" id="bentoCumText">루틴 0 · 틈새 0</div>
+        <div class="bento-sub" id="bentoAfterText">식후(선택) 0회</div>
+      </div>
+    </div>
+
+    <div class="timer-box" id="timerBox" hidden>
+      <div>
+        <div style="font-size:12px; font-weight:700; color:var(--ink-muted);">운동 스톱워치</div>
+        <div class="timer-clock" id="timerClock">00:00</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button type="button" class="mini-chip-btn" id="timerStartBtn">시작</button>
+        <button type="button" class="mini-chip-btn" id="timerResetBtn">초기화</button>
+      </div>
+    </div>
+
+    <div class="date-nav">
+      <button type="button" class="date-arrow" id="prevDayBtn" aria-label="이전 날짜">‹</button>
+      <div class="date-label" id="dateNavLabel">12월 19일 (토) · 오늘</div>
+      <button type="button" class="date-arrow" id="nextDayBtn" aria-label="다음 날짜">›</button>
+    </div>
+
+    <div class="chip-row" id="todayFilterRow">
+      <button type="button" class="chip-btn active" data-tfilter="all">전체</button>
+      <button type="button" class="chip-btn" data-tfilter="routine">8주 루틴</button>
+      <button type="button" class="chip-btn" data-tfilter="focus">상체·하체</button>
+      <button type="button" class="chip-btn" data-tfilter="quick">5분 틈새</button>
+      <button type="button" class="chip-btn" data-tfilter="aftermeal">식후(선택)</button>
+    </div>
+
+    <div class="cards-list" id="todayCardsMount"></div>
+  </section>
+
+  <!-- PANEL 2: CALENDAR -->
+  <section class="panel" data-panel="cal" hidden>
+    <div class="cal-box">
+      <div class="cal-head">
+        <span id="calMonthTitle">2026년 12월</span>
+        <span id="calMonthStats" style="color:var(--mint);">운동한 날 0일 · 총 0개</span>
+      </div>
+      <div class="cal-weekdays">
+        <div style="color:#E84A7F;">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:#3B82F6;">토</div>
+      </div>
+      <div class="cal-days" id="calDaysGrid"></div>
+    </div>
+
+    <div class="cal-box">
+      <div class="cal-head">
+        <span>🗓️ 주간 루틴 시간표 (월~일)</span>
+        <span style="font-size:12px; color:var(--ink-muted);">오늘 요일 노란 칸!</span>
+      </div>
+      <div class="week-timetable" id="weekTimetable"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: 8-WEEK FULL BOARD -->
+  <section class="panel" data-panel="board" hidden>
+    <div class="week-strip" role="tablist" aria-label="주차 선택">
+      <button type="button" class="week-pill active" data-week="1">1주차</button><button type="button" class="week-pill" data-week="2">2주차</button><button type="button" class="week-pill" data-week="3">3주차</button><button type="button" class="week-pill" data-week="4">4주차</button><button type="button" class="week-pill" data-week="5">5주차</button><button type="button" class="week-pill" data-week="6">6주차</button><button type="button" class="week-pill" data-week="7">7주차</button><button type="button" class="week-pill" data-week="8">8주차</button>
+    </div>
+    <div class="level-row">
+      <button type="button" class="level-btn active" data-level="beginner">초보</button>
+      <button type="button" class="level-btn" data-level="intermediate">중급</button>
+      <button type="button" class="level-btn" data-level="advanced">고급</button>
+    </div>
+    <div class="chip-row" id="boardCatRow">
+      <button type="button" class="chip-btn active" data-bcat="routine">8주 루틴</button>
+      <button type="button" class="chip-btn" data-bcat="upper_w">상체 운동</button>
+      <button type="button" class="chip-btn" data-bcat="lower_w">하체 운동</button>
+      <button type="button" class="chip-btn" data-bcat="upper_s">상체 스트레칭</button>
+      <button type="button" class="chip-btn" data-bcat="lower_s">하체 스트레칭</button>
+      <button type="button" class="chip-btn" data-bcat="quick">5분 틈새</button>
+      <button type="button" class="chip-btn" data-bcat="aftermeal">식후(선택)</button>
+    </div>
+    <div style="font-size:13px; font-weight:800; color:var(--pink); margin-bottom:8px;" id="boardThemeLabel">1주차 · 습관 시동 · 몸 깨우기</div>
+    <div class="cards-list" id="boardCardsPool">
+      
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_bigsis_18" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">18분 · 전신 올인원</span>
+            </div>
+            <h3 class="note-card-title">18분 초보 올인원 전신 타바타</h3>
+            <p class="note-card-desc">워밍업부터 전신 유산소, 마무리 스트레칭까지 한 번에 끝내요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=YWpKc1R2HBE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_bigsis_12" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">12분 · 왕초보 전신</span>
+            </div>
+            <h3 class="note-card-title">왕초보 탈출 12분 전신 홈트</h3>
+            <p class="note-card-desc">스쿼트·크런치·브릿지 기초 동작을 차근차근 익혀요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=W4SpM2gxGdE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_bigsis_tab10" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">11분 · 노층간 타바타</span>
+            </div>
+            <h3 class="note-card-title">새해 도전! 10분 노층간소음 타바타</h3>
+            <p class="note-card-desc">층간소음 걱정 없이 전신을 골고루 깨우는 10분 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=KvFLGI4dloI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_jiny_thigh" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">16분 · 허벅지 안쪽·하체</span>
+            </div>
+            <h3 class="note-card-title">허벅지 안쪽살 집중 16분 루틴</h3>
+            <p class="note-card-desc">관절 부담 없이 안벅지와 하체 라인을 탄탄하게 잡아줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=EIT77uqQ2yo">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_jiny_arm" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">16분 · 팔뚝살 집중</span>
+            </div>
+            <h3 class="note-card-title">출렁이는 팔뚝살 급히 빼기 16분</h3>
+            <p class="note-card-desc">팔뚝 안쪽과 겨드랑이 라인을 매끈하게 정리해줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=l8KA8dgbUd0">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_jiny_belly" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">19분 · 뱃살·복부 필라테스</span>
+            </div>
+            <h3 class="note-card-title">볼록 뱃살 빼는 필라테스 5가지</h3>
+            <p class="note-card-desc">흉곽 호흡부터 아랫배·복사근까지 깊게 자극해요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=8CHuYGNOgNY">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_allblanc_abs" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · Allblanc TV</span>
+              <span class="ntag tag-b">10분 · 누워서 복부</span>
+            </div>
+            <h3 class="note-card-title">누워서 하는 10분 레이지 복근 운동</h3>
+            <p class="note-card-desc">매트에 누워서 편하게 코어에 자극을 줄 수 있어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=tmmwtLWLBlI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_bbang_10" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빵느</span>
+              <span class="ntag tag-b">13분 · 전신 기초근력</span>
+            </div>
+            <h3 class="note-card-title">층간소음 없는 10분 기본 전신근력</h3>
+            <p class="note-card-desc">스쿼트·런지·등 동작으로 기초 체력을 다져요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=aKzE3NNFEi4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_heung_sit" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 흥둥이</span>
+              <span class="ntag tag-b">24분 · 앉아서 유산소</span>
+            </div>
+            <h3 class="note-card-title">앉아서 하는 24분 층간소음 없는 홈트</h3>
+            <p class="note-card-desc">앉아서도 상체·복부를 신나게 움직여 칼로리를 태워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=8v8K-3sR5mA">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_heung_dance" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 흥둥이</span>
+              <span class="ntag tag-b">4분×2 · 신나는 댄스 유산소</span>
+            </div>
+            <h3 class="note-card-title">흥둥이 댄스 다이어트 (노층간 버전 포함)</h3>
+            <p class="note-card-desc">기분 전환이 필요한 날 신나게 춤추며 땀 빼기 좋아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=s84NO-dRG-Y">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_bubu_mild" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 땅끄부부</span>
+              <span class="ntag tag-b">15분 · 걷기 유산소</span>
+            </div>
+            <h3 class="note-card-title">칼소폭 순한맛 15분 걷기 유산소</h3>
+            <p class="note-card-desc">초보자도 숨차지 않고 즐겁게 따라하는 걷기 유산소예요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=t70t-sklypk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="b_bubu_dance" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 땅끄부부</span>
+              <span class="ntag tag-b">15분 · 댄스 유산소</span>
+            </div>
+            <h3 class="note-card-title">무조건 살빠지는 댄스 다이어트</h3>
+            <p class="note-card-desc">신나는 리듬에 맞춰 상·하체를 가볍게 움직여요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=qaBIL8NMCMo">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bigsis_mon" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">29분 · 노점프 유산소</span>
+            </div>
+            <h3 class="note-card-title">몸 무거운 날 28분 노점프 유산소</h3>
+            <p class="note-card-desc">무릎·손목 무리 없이 기분 좋게 땀 빼는 유산소예요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=0IWibGOf1jU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bigsis_db20" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">21분 · 덤벨 근력+유산소</span>
+            </div>
+            <h3 class="note-card-title">근손실 없이 빼는 20분 덤벨 홈트</h3>
+            <p class="note-card-desc">가벼운 덤벨이나 물병으로 근력과 체지방을 동시에 잡아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=6HtG5Trr4MY">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bigsis_30" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">33분 · 체지방 연소</span>
+            </div>
+            <h3 class="note-card-title">빅씨스 30분 체지방 타파 전신 루틴</h3>
+            <p class="note-card-desc">워밍업부터 스쿼트·런지·코어까지 길고 탄탄하게 태워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=tgMzlyZqWcU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_jiny_back" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">14분 · 상체·뒷태</span>
+            </div>
+            <h3 class="note-card-title">10분 뒷태 종결! 팔뚝살+등살+겨살</h3>
+            <p class="note-card-desc">말린 어깨를 펴고 상체 뒷태 라인을 매끈하게 다듬어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=7oZjkJude5E">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bbang_pil" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빵느</span>
+              <span class="ntag tag-b">21분 · 필라테스 코어</span>
+            </div>
+            <h3 class="note-card-title">필라테스 개인레슨 Ep.15 중급 20분</h3>
+            <p class="note-card-desc">등부터 힙, 깊은 코어 속근육까지 잡아 바른 자세를 만들어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=7QgxfL2Qqy8">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bbang_ring" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빵느</span>
+              <span class="ntag tag-b">23분 · 전신 라인 필라테스</span>
+            </div>
+            <h3 class="note-card-title">필라테스 개인레슨 Ep.14 전신 라인·코어</h3>
+            <p class="note-card-desc">팔·복부·힙 속근육을 섬세하게 깨워 균형 잡힌 라인을 만들어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=NW_BKVttjJk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_hip_15" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 힙으뜸</span>
+              <span class="ntag tag-b">16분 · 전신 순환·코어</span>
+            </div>
+            <h3 class="note-card-title">힙으뜸 기초체력 15분 전신 순환 홈트</h3>
+            <p class="note-card-desc">와이드 스쿼트, 슬로우 버피, 복근 3종으로 알차게 구성됐어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=rSBOuArsz1k">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_hip_20" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 힙으뜸</span>
+              <span class="ntag tag-b">21분 · 노층간 올인원</span>
+            </div>
+            <h3 class="note-card-title">층간소음 NO! 체지방 아웃 올인원 20분</h3>
+            <p class="note-card-desc">점프 없이 20가지 전신 동작을 이어가며 땀을 쭉 빼요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=nvLfw-11tr0">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bubu_15" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 땅끄부부</span>
+              <span class="ntag tag-b">15분 · 전신 칼로리</span>
+            </div>
+            <h3 class="note-card-title">하루 15분! 전신 칼로리 불태우기</h3>
+            <p class="note-card-desc">30초씩 3세트로 점점 강도가 올라가는 전신 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=swRNeYw1JkY">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="i_bubu_29" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 땅끄부부</span>
+              <span class="ntag tag-b">29분 · 유산소 매운맛</span>
+            </div>
+            <h3 class="note-card-title">칼소폭 매운맛 29분 전신 유산소</h3>
+            <p class="note-card-desc">기분 좋게 힘든 강도로 워밍업부터 쿨다운까지 꽉 채워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=lKwZ2DU4P-A">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_bigsis_burpee" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">11분 · 버피 HIIT</span>
+            </div>
+            <h3 class="note-card-title">10분 끝장! 버피 HIIT 10동작 노반복</h3>
+            <p class="note-card-desc">10가지 버피 변형 동작으로 심폐와 코어를 한 번에 끌어올려요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=RC-3DhC1AA8">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_bigsis_lower" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">21분 · 고강도 하체·힙</span>
+            </div>
+            <h3 class="note-card-title">고강도 덤벨 하체 + 힙업 20분 루틴</h3>
+            <p class="note-card-desc">탄탄한 힙라인과 하체 근력을 빠르게 끌어올려요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=fEmcPLe-n9E">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_bigsis_50" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">52분 · 근력 HIIT + 유산소</span>
+            </div>
+            <h3 class="note-card-title">체지방 소멸 50분 전신 근력 유산소</h3>
+            <p class="note-card-desc">20분 고강도 HIIT + 30분 논스톱 유산소 대장정이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=dY_HDYIiZHk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_bubu_hot" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 땅끄부부</span>
+              <span class="ntag tag-b">16분 · 전신·하체 HIIT</span>
+            </div>
+            <h3 class="note-card-title">칼소폭 찐 핵매운맛 16분 고강도 루틴</h3>
+            <p class="note-card-desc">짧은 시간 안에 하체와 전신 체지방을 강하게 태워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=CkRDw4En_78">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_bubu_3hot" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 땅끄부부</span>
+              <span class="ntag tag-b">18분 · 최강 칼로리 폭발</span>
+            </div>
+            <h3 class="note-card-title">칼소폭 찐 핵핵핵 매운맛 전신 다이어트</h3>
+            <p class="note-card-desc">전신 유산소·팔뚝·복부·하체까지 쉼 없이 불태워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=gSz5n4sLENI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_jiny_fast" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">13분 · 급속 체중감량</span>
+            </div>
+            <h3 class="note-card-title">역대급 체중감량운동 급속버전 12분</h3>
+            <p class="note-card-desc">복부와 옆구리 자극을 쉼 없이 이어가는 고밀도 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=UjQecB-PDDg">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_hip_20" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 힙으뜸</span>
+              <span class="ntag tag-b">23분 · 고강도 전신</span>
+            </div>
+            <h3 class="note-card-title">힙으뜸 고강도 홈트루틴 20분</h3>
+            <p class="note-card-desc">50초 운동 10초 휴식 템포로 전신 코어와 힙을 강하게 자극해요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=mvYrztAeXS0">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_hip_50" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 힙으뜸</span>
+              <span class="ntag tag-b">49분 · 올인원 50분</span>
+            </div>
+            <h3 class="note-card-title">층간소음 X! 심으뜸 올인원 50분 루틴</h3>
+            <p class="note-card-desc">점프 없이도 땀이 폭발하는 풀코스 전신 운동이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=lPtENEtGDYU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_bbang_20" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빵느</span>
+              <span class="ntag tag-b">20분 · 매운맛 전신근력</span>
+            </div>
+            <h3 class="note-card-title">땀 폭발 20분 매운맛 노층간 전신운동</h3>
+            <p class="note-card-desc">푸시업·런지·버피 변형으로 땀이 쭉쭉 나는 고강도예요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=TtAD5B0_nes">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="a_smi_20" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 스미홈트</span>
+              <span class="ntag tag-b">20분 · 복부 HIIT</span>
+            </div>
+            <h3 class="note-card-title">복부 &amp; 유산소 인터벌 20분 루틴</h3>
+            <p class="note-card-desc">40초 운동 20초 휴식 인터벌로 코어와 유산소를 함께 잡아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=3vm4_x9qdEs">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_hip_morn" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 힙으뜸</span>
+              <span class="ntag tag-b">10분 · 모닝 전신 스트레칭</span>
+            </div>
+            <h3 class="note-card-title">심으뜸 매일 아침 10분 전신 스트레칭</h3>
+            <p class="note-card-desc">굳어 있던 목·등·고관절을 기분 좋게 쭉 펴줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=50WCSpZtdmA">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_jiny_detox" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">10분 · 전신 디톡스 순환</span>
+            </div>
+            <h3 class="note-card-title">8분 전신 디톡스 순환 스트레칭</h3>
+            <p class="note-card-desc">림프 순환을 도와 몸을 가볍게 비워주는 편안한 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=Iddv8umawKI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_mostic_pel" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 모스틱 자세연구소</span>
+              <span class="ntag tag-b">16분 · 골반·척추 교정</span>
+            </div>
+            <h3 class="note-card-title">삐뚤어진 골반과 척추 16분 체형 교정</h3>
+            <p class="note-card-desc">틀어진 골반과 뻣뻣한 햄스트링을 단계별로 시원하게 펴줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=cMTLWmm8MBk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_bbang_20" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빵느</span>
+              <span class="ntag tag-b">20분 · 자기전 전신순환</span>
+            </div>
+            <h3 class="note-card-title">자기 전 꼭 해야하는 20분 전신순환 Ep.18</h3>
+            <p class="note-card-desc">굽은 어깨를 펴고 하체 부종을 풀어 숙면으로 이어져요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=oi7AxHKsM-M">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_aileen_10" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 에일린 mind yoga</span>
+              <span class="ntag tag-b">11분 · 데일리 요가 스트레칭</span>
+            </div>
+            <h3 class="note-card-title">누구나 할 수 있는 10분 데일리 요가</h3>
+            <p class="note-card-desc">차분한 호흡과 함께 전신 피로를 부드럽게 녹여줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=Z8Iz8GrlBJg">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_reon_45" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 리온요가</span>
+              <span class="ntag tag-b">46분 · 아침 순환 요가</span>
+            </div>
+            <h3 class="note-card-title">기초대사량 높이는 아침 전신 순환 요가</h3>
+            <p class="note-card-desc">여유 있는 주말에 깊은 호흡과 전신 이완을 즐기기 좋아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=08KPh1da5ig">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_soyeon_neck" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 소연뷰티</span>
+              <span class="ntag tag-b">10분 · 승모근·거북목</span>
+            </div>
+            <h3 class="note-card-title">승모근·이중턱·거북목 5분 스트레칭</h3>
+            <p class="note-card-desc">뭉친 목과 승모근을 시원하게 풀어 얼굴선까지 정리해요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=DdmR1gyf6Yk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_ballet_pel" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 발레테라핏</span>
+              <span class="ntag tag-b">6분 · 5분 골반 교정</span>
+            </div>
+            <h3 class="note-card-title">매일 하는 5분 골반 교정 스트레칭</h3>
+            <p class="note-card-desc">틀어진 골반과 하체 부종 완화에 좋은 짧은 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=BC9QzBSawCQ">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_jiny_calf" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">8분 · 종아리·하체 라인</span>
+            </div>
+            <h3 class="note-card-title">종아리 알 빼기 + 백니 교정 스트레칭</h3>
+            <p class="note-card-desc">종아리 긴장과 부종을 부드럽게 풀어줍니다.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=ohY1T_7IZHU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_jiny_bra" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 비타민신지니</span>
+              <span class="ntag tag-b">9분 · 굽은어깨·등살</span>
+            </div>
+            <h3 class="note-card-title">브레지어 옆 등살·굽은어깨 교정</h3>
+            <p class="note-card-desc">말린 어깨를 활짝 펴주는 상체 스트레칭이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=qBwoL0gncX4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="routine" data-vid="s_bigsis_cool" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">8주 루틴 · 빅씨스</span>
+              <span class="ntag tag-b">9분 · 전신 쿨다운</span>
+            </div>
+            <h3 class="note-card-title">운동 후 8분 전신 쿨다운 스트레칭</h3>
+            <p class="note-card-desc">운동 후 근육통을 줄이고 피로를 빠르게 풀어줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=zDcOqeLGymE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_bigsis_cool" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 빅씨스</span>
+              <span class="ntag tag-b">9분 · 전신 쿨다운</span>
+            </div>
+            <h3 class="note-card-title">운동 후 8분 전신 쿨다운 스트레칭</h3>
+            <p class="note-card-desc">운동 후 근육통을 줄이고 피로를 빠르게 풀어줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=zDcOqeLGymE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_aileen_10" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 에일린 mind yoga</span>
+              <span class="ntag tag-b">11분 · 데일리 요가 스트레칭</span>
+            </div>
+            <h3 class="note-card-title">누구나 할 수 있는 10분 데일리 요가</h3>
+            <p class="note-card-desc">차분한 호흡과 함께 전신 피로를 부드럽게 녹여줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=Z8Iz8GrlBJg">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_jiny_bra" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 비타민신지니</span>
+              <span class="ntag tag-b">9분 · 굽은어깨·등살</span>
+            </div>
+            <h3 class="note-card-title">브레지어 옆 등살·굽은어깨 교정</h3>
+            <p class="note-card-desc">말린 어깨를 활짝 펴주는 상체 스트레칭이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=qBwoL0gncX4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_jiny_detox" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 비타민신지니</span>
+              <span class="ntag tag-b">10분 · 전신 디톡스 순환</span>
+            </div>
+            <h3 class="note-card-title">8분 전신 디톡스 순환 스트레칭</h3>
+            <p class="note-card-desc">림프 순환을 도와 몸을 가볍게 비워주는 편안한 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=Iddv8umawKI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_ballet_pel" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 발레테라핏</span>
+              <span class="ntag tag-b">6분 · 5분 골반 교정</span>
+            </div>
+            <h3 class="note-card-title">매일 하는 5분 골반 교정 스트레칭</h3>
+            <p class="note-card-desc">틀어진 골반과 하체 부종 완화에 좋은 짧은 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=BC9QzBSawCQ">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_soyeon_neck" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 소연뷰티</span>
+              <span class="ntag tag-b">10분 · 승모근·거북목</span>
+            </div>
+            <h3 class="note-card-title">승모근·이중턱·거북목 5분 스트레칭</h3>
+            <p class="note-card-desc">뭉친 목과 승모근을 시원하게 풀어 얼굴선까지 정리해요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=DdmR1gyf6Yk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-mint" data-cat="stretch" data-vid="s_jiny_calf" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">마무리 · 비타민신지니</span>
+              <span class="ntag tag-b">8분 · 종아리·하체 라인</span>
+            </div>
+            <h3 class="note-card-title">종아리 알 빼기 + 백니 교정 스트레칭</h3>
+            <p class="note-card-desc">종아리 긴장과 부종을 부드럽게 풀어줍니다.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=ohY1T_7IZHU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fu_1" data-body="upper" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 운동 · 비타민신지니</span>
+              <span class="ntag tag-b">14분 · 상체·팔뚝·등살</span>
+            </div>
+            <h3 class="note-card-title">10분 뒷태 종결! 팔뚝살+등살+겨살 루틴</h3>
+            <p class="note-card-desc">말린 어깨를 펴고 상체 뒷태 라인을 매끈하게 다듬어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=7oZjkJude5E">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fu_2" data-body="upper" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 운동 · 비타민신지니</span>
+              <span class="ntag tag-b">9분 · 상체·굽은등</span>
+            </div>
+            <h3 class="note-card-title">매일 4분! 브레지어 옆 등살·굽은등 교정</h3>
+            <p class="note-card-desc">날개뼈를 조여 상체 라인과 자세를 함께 잡아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=qBwoL0gncX4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fu_3" data-body="upper" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 운동 · 흥둥이</span>
+              <span class="ntag tag-b">24분 · 상체·복부 유산소</span>
+            </div>
+            <h3 class="note-card-title">앉아서 하는 24분 상체·코어 다이어트 홈트</h3>
+            <p class="note-card-desc">층간소음 없이 앉아서 상체와 복부를 신나게 움직여요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=8v8K-3sR5mA">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fu_4" data-body="upper" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 운동 · 빵느</span>
+              <span class="ntag tag-b">13분 · 상체·전신 근력</span>
+            </div>
+            <h3 class="note-card-title">층간소음 없는 10분 기본 근력 (등·팔·코어)</h3>
+            <p class="note-card-desc">푸시업 변형과 등 조이기 동작이 고르게 들어 있어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=aKzE3NNFEi4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fu_5" data-body="upper" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 운동 · 비타민신지니</span>
+              <span class="ntag tag-b">16분 · 팔뚝살 급속 제거</span>
+            </div>
+            <h3 class="note-card-title">출렁이는 팔뚝살 급히 빼기 16분</h3>
+            <p class="note-card-desc">팔뚝 안쪽과 겨드랑이 군살을 집중적으로 정리해요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=l8KA8dgbUd0">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fu_6" data-body="upper" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 운동 · Allblanc TV</span>
+              <span class="ntag tag-b">10분 · 누워서 코어·상체</span>
+            </div>
+            <h3 class="note-card-title">누워서 하는 10분 레이지 복근 운동</h3>
+            <p class="note-card-desc">허리 부담 없이 상복부·하복부를 탄탄하게 잡아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=tmmwtLWLBlI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fl_1" data-body="lower" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 운동 · 비타민신지니</span>
+              <span class="ntag tag-b">16분 · 허벅지 안쪽·하체</span>
+            </div>
+            <h3 class="note-card-title">허벅지 안쪽살 집중 16분 루틴</h3>
+            <p class="note-card-desc">내전근과 하체 라인을 집중 공략하는 대표 하체 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=EIT77uqQ2yo">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fl_2" data-body="lower" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 운동 · 빅씨스</span>
+              <span class="ntag tag-b">18분 · 하체·전신 입문</span>
+            </div>
+            <h3 class="note-card-title">18분 초보 올인원 (스쿼트·런지·브릿지)</h3>
+            <p class="note-card-desc">무릎 부담 줄이면서 엉덩이와 허벅지를 고르게 써요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=YWpKc1R2HBE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fl_3" data-body="lower" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 운동 · 땅끄부부</span>
+              <span class="ntag tag-b">16분 · 하체·유산소 고강도</span>
+            </div>
+            <h3 class="note-card-title">칼소폭 찐 핵매운맛 16분 (허벅지·힙업)</h3>
+            <p class="note-card-desc">펄스 스쿼트·런지 등 하체 칼로리를 강하게 태워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=CkRDw4En_78">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fl_4" data-body="lower" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 운동 · 힙으뜸</span>
+              <span class="ntag tag-b">23분 · 힙·하체·코어</span>
+            </div>
+            <h3 class="note-card-title">힙으뜸 고강도 홈트루틴 20분</h3>
+            <p class="note-card-desc">힙과 코어에 묵직한 자극을 주는 중상급 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=mvYrztAeXS0">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fl_5" data-body="lower" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 운동 · 빅씨스</span>
+              <span class="ntag tag-b">21분 · 덤벨 하체·힙업</span>
+            </div>
+            <h3 class="note-card-title">고강도 덤벨 하체 + 힙밴드 20분 루틴</h3>
+            <p class="note-card-desc">탄탄한 힙라인과 다리 라인을 빠르게 만들어줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=fEmcPLe-n9E">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fl_6" data-body="lower" data-ftype="workout" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 운동 · 힙으뜸</span>
+              <span class="ntag tag-b">16분 · 하체 순환·스쿼트</span>
+            </div>
+            <h3 class="note-card-title">힙으뜸 기초체력 15분 전신·하체 순환</h3>
+            <p class="note-card-desc">와이드 스쿼트와 사이드 토터치로 하체를 깨워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=rSBOuArsz1k">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsu_1" data-body="upper" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 스트레칭 · 소연뷰티</span>
+              <span class="ntag tag-b">10분 · 목·승모근·거북목</span>
+            </div>
+            <h3 class="note-card-title">승모근·이중턱·거북목 5분 스트레칭</h3>
+            <p class="note-card-desc">컴퓨터·폰 본 날 뭉친 목과 승모근을 시원하게 풀어요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=DdmR1gyf6Yk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsu_2" data-body="upper" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 스트레칭 · 비타민신지니</span>
+              <span class="ntag tag-b">9분 · 어깨·날개뼈</span>
+            </div>
+            <h3 class="note-card-title">굽은 어깨 펴주는 등·어깨 교정 스트레칭</h3>
+            <p class="note-card-desc">라운드 숄더와 뻐근한 날개뼈 주변을 풀어줍니다.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=qBwoL0gncX4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsu_3" data-body="upper" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 스트레칭 · 힙으뜸</span>
+              <span class="ntag tag-b">10분 · 상체·전신 모닝</span>
+            </div>
+            <h3 class="note-card-title">심으뜸 매일 아침 10분 전신 스트레칭</h3>
+            <p class="note-card-desc">목·어깨·척추를 부드럽게 깨우는 아침 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=50WCSpZtdmA">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsu_4" data-body="upper" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">상체 스트레칭 · 에일린 mind yoga</span>
+              <span class="ntag tag-b">11분 · 어깨·호흡 요가</span>
+            </div>
+            <h3 class="note-card-title">누구나 할 수 있는 10분 데일리 요가</h3>
+            <p class="note-card-desc">어깨와 팔을 크게 회전하며 상체 긴장을 녹여줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=Z8Iz8GrlBJg">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsl_1" data-body="lower" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 스트레칭 · 비타민신지니</span>
+              <span class="ntag tag-b">8분 · 종아리·발목</span>
+            </div>
+            <h3 class="note-card-title">종아리 알 빼기 + 백니 교정 스트레칭</h3>
+            <p class="note-card-desc">오래 서 있거나 걸은 날 종아리 알·부종을 풀어줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=ohY1T_7IZHU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsl_2" data-body="lower" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 스트레칭 · 발레테라핏</span>
+              <span class="ntag tag-b">6분 · 골반·고관절</span>
+            </div>
+            <h3 class="note-card-title">매일 하는 5분 골반 교정 스트레칭</h3>
+            <p class="note-card-desc">틀어진 골반과 하체 부종 완화에 좋은 짧은 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=BC9QzBSawCQ">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsl_3" data-body="lower" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 스트레칭 · 모스틱 자세연구소</span>
+              <span class="ntag tag-b">16분 · 골반·햄스트링</span>
+            </div>
+            <h3 class="note-card-title">삐뚤어진 골반과 척추 16분 체형 교정</h3>
+            <p class="note-card-desc">햄스트링과 둔근을 단계별로 풀어 골반 균형을 잡아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=cMTLWmm8MBk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsl_4" data-body="lower" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 스트레칭 · 빵느</span>
+              <span class="ntag tag-b">20분 · 하체부종·전신순환</span>
+            </div>
+            <h3 class="note-card-title">자기 전 20분 전신순환 스트레칭 Ep.18</h3>
+            <p class="note-card-desc">골반과 다리 부종을 싹 빼고 숙면하기 좋은 밤 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=oi7AxHKsM-M">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lemon" data-cat="focus" data-fid="fsl_5" data-body="lower" data-ftype="stretch" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">하체 스트레칭 · 빅씨스</span>
+              <span class="ntag tag-b">9분 · 하체 쿨다운</span>
+            </div>
+            <h3 class="note-card-title">운동 후 8분 하체·전신 쿨다운 스트레칭</h3>
+            <p class="note-card-desc">앞벅지·뒷벅지·고관절을 골고루 늘려 근육통을 줄여요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=zDcOqeLGymE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_1" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 비타민신지니</span>
+              <span class="ntag tag-b">4분 · 등·어깨 틈새</span>
+            </div>
+            <h3 class="note-card-title">매일 딱 4분! 브레지어 옆 등살·굽은등 교정</h3>
+            <p class="note-card-desc">출근 전이나 아이 잠깐 노는 사이 4분만 투자해도 굽은 어깨가 펴져요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=qBwoL0gncX4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_2" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 소연뷰티</span>
+              <span class="ntag tag-b">5분 · 목·승모근 틈새</span>
+            </div>
+            <h3 class="note-card-title">승모근·이중턱·거북목 5분 스트레칭</h3>
+            <p class="note-card-desc">아이 보느라, 일하느라 뻐근한 목과 승모근을 5분 만에 싹 풀어줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=DdmR1gyf6Yk">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_3" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 발레테라핏</span>
+              <span class="ntag tag-b">5분 · 골반·하체 부종</span>
+            </div>
+            <h3 class="note-card-title">매일 하는 5분 골반 교정 스트레칭</h3>
+            <p class="note-card-desc">층간소음 0%! 5분 동안 골반과 고관절을 풀어 붓기를 빼줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=BC9QzBSawCQ">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_4" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 흥둥이</span>
+              <span class="ntag tag-b">5분 · 초단기 타바타</span>
+            </div>
+            <h3 class="note-card-title">지방 태우는 5분 전신 타바타</h3>
+            <p class="note-card-desc">딱 5분 만에 심박수를 올려 활력을 채우는 틈새 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=zx3mjnCl938">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_5" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 비타민신지니</span>
+              <span class="ntag tag-b">8분 · 육퇴 후 순환</span>
+            </div>
+            <h3 class="note-card-title">8분 전신 디톡스 순환 스트레칭</h3>
+            <p class="note-card-desc">밤에 아이 재우고 가볍게 8분만 따라해도 다음 날 아침이 개운해요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=Iddv8umawKI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_6" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">💆‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 비타민신지니</span>
+              <span class="ntag tag-b">8분 · 종아리 부종 풀기</span>
+            </div>
+            <h3 class="note-card-title">종아리 알 빼기 + 백니 교정 스트레칭</h3>
+            <p class="note-card-desc">하루 종일 서 있거나 걸은 날 8분 만에 다리 붓기를 빼줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=ohY1T_7IZHU">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_7" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 빅씨스</span>
+              <span class="ntag tag-b">9분 · 8분 전신 쿨다운</span>
+            </div>
+            <h3 class="note-card-title">운동 후 8분 전신 쿨다운 스트레칭</h3>
+            <p class="note-card-desc">짧고 시원하게 전신 근육을 늘려 피로를 풀어줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=zDcOqeLGymE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_8" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · Allblanc TV</span>
+              <span class="ntag tag-b">10분 · 누워서 조용한 코어</span>
+            </div>
+            <h3 class="note-card-title">누워서 하는 10분 레이지 복근 운동</h3>
+            <p class="note-card-desc">매트에 누워서 소리 없이 코어를 잡는 워킹맘·육아맘 최애 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=tmmwtLWLBlI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_9" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 빵느</span>
+              <span class="ntag tag-b">10분 · 층간소음X 10분 근력</span>
+            </div>
+            <h3 class="note-card-title">층간소음 없는 10분 기본 전신근력</h3>
+            <p class="note-card-desc">점프 없이 10분 만에 등·하체·코어를 고르게 깨워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=aKzE3NNFEi4">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_10" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🧘‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 힙으뜸</span>
+              <span class="ntag tag-b">10분 · 모닝 10분 스트레칭</span>
+            </div>
+            <h3 class="note-card-title">심으뜸 매일 아침 10분 전신 스트레칭</h3>
+            <p class="note-card-desc">등원·출근 전 10분, 굳은 몸을 부드럽게 깨워요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=50WCSpZtdmA">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-lavender" data-cat="quick" data-qid="qk_11" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">🏋️‍♀️</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">5분 틈새 · 빅씨스</span>
+              <span class="ntag tag-b">10분 · 노층간 10분 타바타</span>
+            </div>
+            <h3 class="note-card-title">새해 도전! 10분 노층간소음 타바타</h3>
+            <p class="note-card-desc">층간소음 없이 딱 10분 전신 땀 빼기 좋아요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=KvFLGI4dloI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-peach" data-cat="aftermeal" data-aid="am_impt" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">식후(선택) · IMPT임피티</span>
+              <span class="ntag tag-b">3~15분 · 식후 파워워킹</span>
+            </div>
+            <h3 class="note-card-title">임피티 식후 파워워킹 · 실내걷기 모음</h3>
+            <p class="note-card-desc">식후 걷기 대신 집에서 3~15분 제자리 파워워킹으로 뱃살·혈당 잡는 루틴이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/@imptdiet">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-peach" data-cat="aftermeal" data-aid="am_walk_10" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">식후(선택) · Caroline Jordan</span>
+              <span class="ntag tag-b">13분 · 층간소음X · 저강도</span>
+            </div>
+            <h3 class="note-card-title">저녁 식후 10분 실내 워킹 (혈당·소화 도움)</h3>
+            <p class="note-card-desc">편안한 속도로 제자리 걷기와 가벼운 회전을 섞어 소화를 도와줘요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=ph9tPFDYneI">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-peach" data-cat="aftermeal" data-aid="am_walk_15" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">식후(선택) · Mommy Tummy Fix</span>
+              <span class="ntag tag-b">15분 · 천천히 걷기 · 2,000보</span>
+            </div>
+            <h3 class="note-card-title">저녁 식후 15분 차분한 실내 걷기</h3>
+            <p class="note-card-desc">배가 부를 때도 무리 없이 천천히 걸으며 혈당 스파이크를 낮춰요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=FX9RQWBl4GE">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+      <article class="note-card card-peach" data-cat="aftermeal" data-aid="am_calf" hidden>
+        <div class="note-card-main">
+          <div class="note-card-art" style="display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,0.7);border-radius:12px;flex-shrink:0;">👟</div>
+          <div class="note-card-info">
+            <div class="note-tags">
+              <span class="ntag tag-a">식후(선택) · 양닥터</span>
+              <span class="ntag tag-b">9분 · 초간단 원리 · 까치발</span>
+            </div>
+            <h3 class="note-card-title">밥 먹고 이것만! 뒤꿈치 들기·의자 스쿼트 팁</h3>
+            <p class="note-card-desc">걷기조차 귀찮은 날 까치발(카프레이즈)만 해도 혈당을 낮추는 방법이에요.</p>
+          </div>
+          <button type="button" class="check-btn" aria-label="완료 체크"><span class="check-heart">♥</span><span>체크</span></button>
+        </div>
+        <div class="note-card-foot">
+          <a class="yt-btn" href="https://www.youtube.com/watch?v=DpxS96ilYCw">▶ 유튜브 영상 열기</a>
+          <span class="done-stamp-label">아직 체크 전</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PANEL 4: STAMPS & AWARDS (성실상) -->
+  <section class="panel" data-panel="award" hidden>
+    <div class="cal-box">
+      <div class="cal-head">
+        <span id="awardBoardTitle">🎉 완성한 성실상판 0장 (총 0개)</span>
+        <span style="font-size:12px; color:var(--ink-muted);">하루 1개 이상 완료 = 1도장</span>
+      </div>
+      <div class="stamp-grid" id="stampGrid"></div>
+    </div>
+
+    <div class="cal-box">
+      <div class="cal-head">
+        <span>🏆 비비드 성실상 배지</span>
+        <span id="awardUnlockedCnt" style="color:var(--pink);">0 / 6 달성</span>
+      </div>
+      <div class="badge-grid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <!-- PANEL 5: BODY & MEMO LOG -->
+  <section class="panel" data-panel="memo" hidden>
+    <div class="cal-box">
+      <div class="cal-head">
+        <span>📸 오늘 컨디션 · 눈바디 한줄 기록</span>
+      </div>
+      <form class="memo-form" id="memoForm">
+        <input type="text" class="memo-input" id="memoInput" placeholder="예: 오늘 몸이 가볍다! 스트레칭 10분 완료">
+        <button type="submit" class="memo-save">저장</button>
+      </form>
+      <div id="memoList"></div>
+    </div>
+  </section>
+</div>
+
+<div class="cute-toast" id="cuteToast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  const SCHEDULE = {"1": {"beginner": {"mon": "b_bigsis_18", "tue": "b_jiny_thigh", "wed": "b_allblanc_abs", "thu": "b_bbang_10", "fri": "b_heung_sit", "sat": "s_hip_morn", "sun": "s_jiny_detox"}, "intermediate": {"mon": "i_bigsis_mon", "tue": "b_jiny_thigh", "wed": "i_bbang_pil", "thu": "i_jiny_back", "fri": "i_bubu_29", "sat": "s_hip_morn", "sun": "s_jiny_detox"}, "advanced": {"mon": "a_bigsis_burpee", "tue": "a_bubu_hot", "wed": "a_jiny_fast", "thu": "a_hip_20", "fri": "a_bigsis_50", "sat": "s_hip_morn", "sun": "s_jiny_detox"}, "stretch": {"mon": "s_jiny_calf", "tue": "s_ballet_pel", "wed": "s_jiny_bra", "thu": "s_bigsis_cool", "fri": "s_soyeon_neck", "sat": "s_aileen_10", "sun": "s_jiny_detox"}}, "2": {"beginner": {"mon": "b_bbang_10", "tue": "b_heung_sit", "wed": "b_bigsis_12", "thu": "b_jiny_arm", "fri": "b_bubu_mild", "sat": "s_mostic_pel", "sun": "s_bbang_20"}, "intermediate": {"mon": "i_jiny_back", "tue": "i_bubu_29", "wed": "i_hip_15", "thu": "i_bigsis_db20", "fri": "i_bbang_ring", "sat": "s_mostic_pel", "sun": "s_bbang_20"}, "advanced": {"mon": "a_hip_20", "tue": "a_bigsis_50", "wed": "a_bbang_20", "thu": "a_bigsis_lower", "fri": "a_smi_20", "sat": "s_mostic_pel", "sun": "s_bbang_20"}, "stretch": {"mon": "s_ballet_pel", "tue": "s_jiny_bra", "wed": "s_bigsis_cool", "thu": "s_soyeon_neck", "fri": "s_aileen_10", "sat": "s_jiny_detox", "sun": "s_jiny_calf"}}, "3": {"beginner": {"mon": "b_jiny_arm", "tue": "b_bubu_mild", "wed": "b_bigsis_tab10", "thu": "b_jiny_belly", "fri": "b_heung_dance", "sat": "s_aileen_10", "sun": "s_mostic_pel"}, "intermediate": {"mon": "i_bigsis_db20", "tue": "i_bbang_ring", "wed": "i_hip_20", "thu": "i_bubu_15", "fri": "i_bigsis_30", "sat": "s_aileen_10", "sun": "s_mostic_pel"}, "advanced": {"mon": "a_bigsis_lower", "tue": "a_smi_20", "wed": "a_bubu_3hot", "thu": "a_hip_50", "fri": "i_bigsis_30", "sat": "s_aileen_10", "sun": "s_mostic_pel"}, "stretch": {"mon": "s_jiny_bra", "tue": "s_bigsis_cool", "wed": "s_soyeon_neck", "thu": "s_aileen_10", "fri": "s_jiny_detox", "sat": "s_jiny_calf", "sun": "s_ballet_pel"}}, "4": {"beginner": {"mon": "b_jiny_belly", "tue": "b_heung_dance", "wed": "b_bubu_dance", "thu": "b_bigsis_18", "fri": "b_jiny_thigh", "sat": "s_bbang_20", "sun": "s_aileen_10"}, "intermediate": {"mon": "i_bubu_15", "tue": "i_bigsis_30", "wed": "b_jiny_belly", "thu": "i_bigsis_mon", "fri": "b_jiny_thigh", "sat": "s_bbang_20", "sun": "s_aileen_10"}, "advanced": {"mon": "a_hip_50", "tue": "i_bigsis_30", "wed": "i_hip_20", "thu": "a_bigsis_burpee", "fri": "a_bubu_hot", "sat": "s_bbang_20", "sun": "s_aileen_10"}, "stretch": {"mon": "s_bigsis_cool", "tue": "s_soyeon_neck", "wed": "s_aileen_10", "thu": "s_jiny_detox", "fri": "s_jiny_calf", "sat": "s_ballet_pel", "sun": "s_jiny_bra"}}, "5": {"beginner": {"mon": "b_bigsis_18", "tue": "b_jiny_thigh", "wed": "b_allblanc_abs", "thu": "b_bbang_10", "fri": "b_heung_sit", "sat": "s_jiny_detox", "sun": "s_hip_morn"}, "intermediate": {"mon": "i_bigsis_mon", "tue": "b_jiny_thigh", "wed": "i_bbang_pil", "thu": "i_jiny_back", "fri": "i_bubu_29", "sat": "s_jiny_detox", "sun": "s_hip_morn"}, "advanced": {"mon": "a_bigsis_burpee", "tue": "a_bubu_hot", "wed": "a_jiny_fast", "thu": "a_hip_20", "fri": "a_bigsis_50", "sat": "s_jiny_detox", "sun": "s_hip_morn"}, "stretch": {"mon": "s_soyeon_neck", "tue": "s_aileen_10", "wed": "s_jiny_detox", "thu": "s_jiny_calf", "fri": "s_ballet_pel", "sat": "s_jiny_bra", "sun": "s_bigsis_cool"}}, "6": {"beginner": {"mon": "b_bbang_10", "tue": "b_heung_sit", "wed": "b_bigsis_12", "thu": "b_jiny_arm", "fri": "b_bubu_mild", "sat": "s_reon_45", "sun": "s_bbang_20"}, "intermediate": {"mon": "i_jiny_back", "tue": "i_bubu_29", "wed": "i_hip_15", "thu": "i_bigsis_db20", "fri": "i_bbang_ring", "sat": "s_reon_45", "sun": "s_bbang_20"}, "advanced": {"mon": "a_hip_20", "tue": "a_bigsis_50", "wed": "a_bbang_20", "thu": "a_bigsis_lower", "fri": "a_smi_20", "sat": "s_reon_45", "sun": "s_bbang_20"}, "stretch": {"mon": "s_aileen_10", "tue": "s_jiny_detox", "wed": "s_jiny_calf", "thu": "s_ballet_pel", "fri": "s_jiny_bra", "sat": "s_bigsis_cool", "sun": "s_soyeon_neck"}}, "7": {"beginner": {"mon": "b_jiny_arm", "tue": "b_bubu_mild", "wed": "b_bigsis_tab10", "thu": "b_jiny_belly", "fri": "b_heung_dance", "sat": "s_mostic_pel", "sun": "s_jiny_detox"}, "intermediate": {"mon": "i_bigsis_db20", "tue": "i_bbang_ring", "wed": "i_hip_20", "thu": "i_bubu_15", "fri": "i_bigsis_30", "sat": "s_mostic_pel", "sun": "s_jiny_detox"}, "advanced": {"mon": "a_bigsis_lower", "tue": "a_smi_20", "wed": "a_bubu_3hot", "thu": "a_hip_50", "fri": "i_bigsis_30", "sat": "s_mostic_pel", "sun": "s_jiny_detox"}, "stretch": {"mon": "s_jiny_detox", "tue": "s_jiny_calf", "wed": "s_ballet_pel", "thu": "s_jiny_bra", "fri": "s_bigsis_cool", "sat": "s_soyeon_neck", "sun": "s_aileen_10"}}, "8": {"beginner": {"mon": "b_jiny_belly", "tue": "b_heung_dance", "wed": "b_bubu_dance", "thu": "b_bigsis_18", "fri": "b_jiny_thigh", "sat": "s_hip_morn", "sun": "s_reon_45"}, "intermediate": {"mon": "i_bubu_15", "tue": "i_bigsis_30", "wed": "b_jiny_belly", "thu": "i_bigsis_mon", "fri": "b_jiny_thigh", "sat": "s_hip_morn", "sun": "s_reon_45"}, "advanced": {"mon": "a_hip_50", "tue": "i_bigsis_30", "wed": "i_hip_20", "thu": "a_bigsis_burpee", "fri": "a_bubu_hot", "sat": "s_hip_morn", "sun": "s_reon_45"}, "stretch": {"mon": "s_jiny_calf", "tue": "s_ballet_pel", "wed": "s_jiny_bra", "thu": "s_bigsis_cool", "fri": "s_soyeon_neck", "sat": "s_aileen_10", "sun": "s_jiny_detox"}}};
+  const FOCUS_WEEK_MAP = {"1": {"upper_workout": ["fu_1", "fu_2", "fu_3"], "lower_workout": ["fl_1", "fl_2", "fl_3"], "upper_stretch": ["fsu_1", "fsu_2", "fsu_3"], "lower_stretch": ["fsl_1", "fsl_2", "fsl_3"]}, "2": {"upper_workout": ["fu_3", "fu_4", "fu_5"], "lower_workout": ["fl_3", "fl_4", "fl_5"], "upper_stretch": ["fsu_3", "fsu_4", "fsu_1"], "lower_stretch": ["fsl_3", "fsl_4", "fsl_5"]}, "3": {"upper_workout": ["fu_5", "fu_6", "fu_1"], "lower_workout": ["fl_5", "fl_6", "fl_1"], "upper_stretch": ["fsu_1", "fsu_2", "fsu_3"], "lower_stretch": ["fsl_5", "fsl_1", "fsl_2"]}, "4": {"upper_workout": ["fu_1", "fu_2", "fu_3"], "lower_workout": ["fl_1", "fl_2", "fl_3"], "upper_stretch": ["fsu_3", "fsu_4", "fsu_1"], "lower_stretch": ["fsl_2", "fsl_3", "fsl_4"]}, "5": {"upper_workout": ["fu_3", "fu_4", "fu_5"], "lower_workout": ["fl_3", "fl_4", "fl_5"], "upper_stretch": ["fsu_1", "fsu_2", "fsu_3"], "lower_stretch": ["fsl_4", "fsl_5", "fsl_1"]}, "6": {"upper_workout": ["fu_5", "fu_6", "fu_1"], "lower_workout": ["fl_5", "fl_6", "fl_1"], "upper_stretch": ["fsu_3", "fsu_4", "fsu_1"], "lower_stretch": ["fsl_1", "fsl_2", "fsl_3"]}, "7": {"upper_workout": ["fu_1", "fu_2", "fu_3"], "lower_workout": ["fl_1", "fl_2", "fl_3"], "upper_stretch": ["fsu_1", "fsu_2", "fsu_3"], "lower_stretch": ["fsl_3", "fsl_4", "fsl_5"]}, "8": {"upper_workout": ["fu_3", "fu_4", "fu_5"], "lower_workout": ["fl_3", "fl_4", "fl_5"], "upper_stretch": ["fsu_3", "fsu_4", "fsu_1"], "lower_stretch": ["fsl_5", "fsl_1", "fsl_2"]}};
+  const QUICK_WEEK_MAP = {"1": ["qk_1", "qk_2", "qk_3", "qk_4"], "2": ["qk_4", "qk_5", "qk_6", "qk_7"], "3": ["qk_7", "qk_8", "qk_9", "qk_10"], "4": ["qk_10", "qk_11", "qk_1", "qk_2"], "5": ["qk_2", "qk_3", "qk_4", "qk_5"], "6": ["qk_5", "qk_6", "qk_7", "qk_8"], "7": ["qk_8", "qk_9", "qk_10", "qk_11"], "8": ["qk_11", "qk_1", "qk_2", "qk_3"]};
+  const WEEK_THEMES = ["1주차 · 습관 시동 · 몸 깨우기", "2주차 · 전신 순환 · 붓기 타파", "3주차 · 코어 & 바른 자세", "4주차 · 기초 체력 레벨업", "5주차 · 하체 & 힙 라인 집중", "6주차 · 상체 & 매끈한 뒷태", "7주차 · 칼로리 집중 부스터", "8주차 · 8주 완주 피날레!"];
+  const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+  const DAY_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  const DAY_THEME = {
+    mon: '전신 깨우기', tue: '하체·라인', wed: '코어·복근',
+    thu: '상체·자세', fri: '유산소 데이', sat: '주말 스트레칭', sun: '주말 회복'
+  };
+
+  const now = new Date();
+  function fmtDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + dd;
+  }
+  const todayStr = fmtDate(now);
+
+  let selectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let currentNav = sessionStorage.getItem('vn_nav') || 'today';
+  let currentWeek = sessionStorage.getItem('vn_week') || '1';
+  let currentLevel = sessionStorage.getItem('vn_level') || 'beginner';
+  let currentTodayFilter = sessionStorage.getItem('vn_tfilter') || 'all';
+  let currentBoardCat = sessionStorage.getItem('vn_bcat') || 'routine';
+
+  const toastEl = document.getElementById('cuteToast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function isDone(k) { return localStorage.getItem(k) === '1'; }
+  function getDayLog(dateStr) {
+    try { return JSON.parse(localStorage.getItem('vn_day_' + dateStr) || '[]'); }
+    catch(e) { return []; }
+  }
+  function setDayLog(dateStr, arr) {
+    localStorage.setItem('vn_day_' + dateStr, JSON.stringify(arr));
+  }
+
+  function toggleCardDone(key, dateStr) {
+    if (!key) return;
+    const dStr = dateStr || todayStr;
+    let log = getDayLog(dStr);
+    if (isDone(key)) {
+      localStorage.removeItem(key);
+      log = log.filter(x => x !== key);
+      setDayLog(dStr, log);
+    } else {
+      localStorage.setItem(key, '1');
+      if (!log.includes(key)) log.push(key);
+      setDayLog(dStr, log);
+      const msgs = ['오늘도 도장 쾅! 💗 최고예요!', '오운완 인증 완료! ✨', '꾸준함이 답이에요! 🌸 굿굿!'];
+      showToast(msgs[Math.floor(Math.random() * msgs.length)]);
+    }
+    syncAll();
+  }
+
+  function getStats() {
+    let routineCnt = 0, focusCnt = 0, quickCnt = 0, afterCnt = 0;
+    const activeDates = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('vn_day_')) {
+        const arr = getDayLog(k.slice(7));
+        if (arr.length > 0) activeDates.push(k.slice(7));
+      }
+      if (localStorage.getItem(k) === '1') {
+        if (k.includes('_focus_')) focusCnt++;
+        else if (k.includes('_quick_')) quickCnt++;
+        else if (k.includes('aftermeal')) afterCnt++;
+        else if (k.includes('done_') || k.includes('_stretch_')) routineCnt++;
+      }
+    }
+    activeDates.sort();
+    // Calculate streak ending today or yesterday
+    let streak = 0;
+    let checkD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!activeDates.includes(fmtDate(checkD))) {
+      checkD.setDate(checkD.getDate() - 1);
+    }
+    while (activeDates.includes(fmtDate(checkD))) {
+      streak++;
+      checkD.setDate(checkD.getDate() - 1);
+    }
+    return { routineCnt, focusCnt, quickCnt, afterCnt, activeDates, streak };
+  }
+
+  function dayIdOf(d) {
+    const g = d.getDay();
+    return DAY_ORDER[g === 0 ? 6 : g - 1];
+  }
+
+  const poolEl = document.getElementById('boardCardsPool');
+  const todayMountEl = document.getElementById('todayCardsMount');
+  const allPoolCards = Array.from(poolEl.querySelectorAll('.note-card'));
+
+  function syncAll() {
+    // Nav tabs
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      const a = btn.getAttribute('data-nav') === currentNav;
+      btn.classList.toggle('active', a);
+      btn.setAttribute('aria-selected', a ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.hidden = p.getAttribute('data-panel') !== currentNav;
+    });
+
+    const stats = getStats();
+    const selStr = fmtDate(selectedDate);
+    const selDayId = dayIdOf(selectedDate);
+    const selLog = getDayLog(selStr);
+
+    // Hero badges
+    document.getElementById('heroTodayBadge').textContent = '✓ ' + (selStr === todayStr ? '오늘' : (selectedDate.getMonth()+1)+'/'+selectedDate.getDate()) + ' · ' + selLog.length + '개';
+    document.getElementById('heroStreakBadge').textContent = '🔥 연속 ' + stats.streak + '일째 도전';
+    document.getElementById('heroFocusBadge').textContent = '상체·하체 ' + stats.focusCnt + '회';
+    document.getElementById('heroQuickBadge').textContent = '5분 틈새 ' + stats.quickCnt + '회';
+    document.getElementById('heroGoalProg').textContent = stats.activeDates.length + ' / 56일 ▸';
+
+    // Date nav label
+    const m = selectedDate.getMonth() + 1;
+    const dd = selectedDate.getDate();
+    const kr = DAY_KR[selectedDate.getDay()];
+    document.getElementById('dateNavLabel').textContent = m + '월 ' + dd + '일 (' + kr + ')' + (selStr === todayStr ? ' · 오늘' : '');
+    document.getElementById('bentoDayTitle').textContent = '📅 ' + kr + '요일 테마';
+    document.getElementById('bentoDayTheme').textContent = DAY_THEME[selDayId];
+
+    // Bento cards
+    const isOneOnly = localStorage.getItem('vn_one_' + selStr) === '1';
+    const isRest = localStorage.getItem('vn_rest_' + selStr) === '1';
+    document.getElementById('btnOneOnly').classList.toggle('active', isOneOnly);
+    document.getElementById('btnRestDay').classList.toggle('active', isRest);
+
+    const targetGoal = isRest ? 0 : (isOneOnly ? 1 : 2);
+    const pct = targetGoal === 0 ? 100 : Math.min(100, Math.round((selLog.length / targetGoal) * 100));
+    document.getElementById('todayGoalText').textContent = isRest ? '오늘은 편안한 휴식!' : (selLog.length + ' / ' + targetGoal + '개 (' + pct + '%)');
+    document.getElementById('todayProgFill').style.width = pct + '%';
+
+    const totalDays = stats.activeDates.length;
+    const boardIdx = Math.floor(totalDays / 20) + 1;
+    const boardFill = totalDays % 20;
+    document.getElementById('bentoStampText').textContent = boardFill + ' / 20칸 (' + boardIdx + '판)';
+    document.getElementById('bentoTotalDays').textContent = '총 ' + totalDays + '일 운동했어요';
+    document.getElementById('bentoCumText').textContent = '루틴 ' + stats.routineCnt + ' · 틈새 ' + stats.quickCnt;
+    document.getElementById('bentoAfterText').textContent = '식후(선택) ' + stats.afterCnt + '회';
+
+    // Sync Today cards vs Board cards
+    allPoolCards.forEach(c => poolEl.appendChild(c));
+    allPoolCards.forEach(c => c.hidden = true);
+
+    const wk = currentWeek;
+    const mainVid = SCHEDULE[wk][currentLevel][selDayId];
+    const strVid = SCHEDULE[wk]['stretch'][selDayId];
+    const focusPickU = FOCUS_WEEK_MAP[wk]['upper_workout'][0];
+    const focusPickL = FOCUS_WEEK_MAP[wk]['lower_workout'][0];
+    const quickPick = QUICK_WEEK_MAP[wk][0];
+
+    if (currentNav === 'today') {
+      document.querySelectorAll('#todayFilterRow .chip-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tfilter') === currentTodayFilter);
+      });
+
+      const showList = [];
+      if (currentTodayFilter === 'all' || currentTodayFilter === 'routine') {
+        const c1 = allPoolCards.find(c => c.getAttribute('data-cat') === 'routine' && c.getAttribute('data-vid') === mainVid);
+        const c2 = allPoolCards.find(c => c.getAttribute('data-cat') === 'stretch' && c.getAttribute('data-vid') === strVid);
+        if (c1) showList.push([c1, (wk === '1' ? 'done_' + currentLevel + '_' + selDayId : 'w' + wk + '_done_' + currentLevel + '_' + selDayId)]);
+        if (c2) showList.push([c2, 'w' + wk + '_stretch_' + selDayId]);
+      }
+      if (currentTodayFilter === 'all' || currentTodayFilter === 'focus') {
+        const cu = allPoolCards.find(c => c.getAttribute('data-cat') === 'focus' && c.getAttribute('data-fid') === focusPickU);
+        const cl = allPoolCards.find(c => c.getAttribute('data-cat') === 'focus' && c.getAttribute('data-fid') === focusPickL);
+        if (cu) showList.push([cu, 'w' + wk + '_focus_' + focusPickU]);
+        if (cl) showList.push([cl, 'w' + wk + '_focus_' + focusPickL]);
+      }
+      if (currentTodayFilter === 'all' || currentTodayFilter === 'quick') {
+        const cq = allPoolCards.find(c => c.getAttribute('data-cat') === 'quick' && c.getAttribute('data-qid') === quickPick);
+        if (cq) showList.push([cq, 'w' + wk + '_quick_' + quickPick]);
+      }
+      if (currentTodayFilter === 'aftermeal') {
+        allPoolCards.filter(c => c.getAttribute('data-cat') === 'aftermeal').forEach(ca => {
+          showList.push([ca, 'aftermeal_done_' + ca.getAttribute('data-aid')]);
+        });
+      }
+
+      showList.forEach(([card, key]) => {
+        card.hidden = false;
+        card.setAttribute('data-active-key', key);
+        const done = isDone(key);
+        card.classList.toggle('is-done', done);
+        card.querySelector('.done-stamp-label').textContent = done ? '완료 도장 쾅! ♥' : '아직 체크 전';
+        todayMountEl.appendChild(card);
+      });
+    } else if (currentNav === 'board') {
+      document.querySelectorAll('.week-pill').forEach(b => b.classList.toggle('active', b.getAttribute('data-week') === wk));
+      document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-level') === currentLevel));
+      document.querySelectorAll('#boardCatRow .chip-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-bcat') === currentBoardCat));
+      document.getElementById('boardThemeLabel').textContent = WEEK_THEMES[parseInt(wk, 10) - 1];
+
+      if (currentBoardCat === 'routine') {
+        DAY_ORDER.forEach(d => {
+          const v = SCHEDULE[wk][currentLevel][d];
+          const card = allPoolCards.find(c => c.getAttribute('data-cat') === 'routine' && c.getAttribute('data-vid') === v);
+          if (card) {
+            const k = (wk === '1' ? 'done_' + currentLevel + '_' + d : 'w' + wk + '_done_' + currentLevel + '_' + d);
+            card.hidden = false;
+            card.setAttribute('data-active-key', k);
+            const done = isDone(k);
+            card.classList.toggle('is-done', done);
+            card.querySelector('.done-stamp-label').textContent = done ? '완료 도장 쾅! ♥' : '아직 체크 전';
+          }
+        });
+      } else if (currentBoardCat.startsWith('upper_') || currentBoardCat.startsWith('lower_')) {
+        const [body, st] = currentBoardCat.split('_');
+        const ft = st === 'w' ? 'workout' : 'stretch';
+        const fids = FOCUS_WEEK_MAP[wk][body + '_' + ft];
+        fids.forEach(fid => {
+          const card = allPoolCards.find(c => c.getAttribute('data-cat') === 'focus' && c.getAttribute('data-fid') === fid);
+          if (card) {
+            const k = 'w' + wk + '_focus_' + fid;
+            card.hidden = false;
+            card.setAttribute('data-active-key', k);
+            const done = isDone(k);
+            card.classList.toggle('is-done', done);
+            card.querySelector('.done-stamp-label').textContent = done ? '완료 도장 쾅! ♥' : '아직 체크 전';
+          }
+        });
+      } else if (currentBoardCat === 'quick') {
+        QUICK_WEEK_MAP[wk].forEach(qid => {
+          const card = allPoolCards.find(c => c.getAttribute('data-cat') === 'quick' && c.getAttribute('data-qid') === qid);
+          if (card) {
+            const k = 'w' + wk + '_quick_' + qid;
+            card.hidden = false;
+            card.setAttribute('data-active-key', k);
+            const done = isDone(k);
+            card.classList.toggle('is-done', done);
+            card.querySelector('.done-stamp-label').textContent = done ? '완료 도장 쾅! ♥' : '아직 체크 전';
+          }
+        });
+      } else if (currentBoardCat === 'aftermeal') {
+        allPoolCards.filter(c => c.getAttribute('data-cat') === 'aftermeal').forEach(card => {
+          const k = 'aftermeal_done_' + card.getAttribute('data-aid');
+          card.hidden = false;
+          card.setAttribute('data-active-key', k);
+          const done = isDone(k);
+          card.classList.toggle('is-done', done);
+          card.querySelector('.done-stamp-label').textContent = done ? '완료 도장 쾅! ♥' : '아직 체크 전';
+        });
+      }
+    }
+
+    // Calendar render
+    const y = selectedDate.getFullYear(), mo = selectedDate.getMonth();
+    document.getElementById('calMonthTitle').textContent = y + '년 ' + (mo + 1) + '월';
+    const firstDay = new Date(y, mo, 1).getDay();
+    const lastDate = new Date(y, mo + 1, 0).getDate();
+    let calHtml = '';
+    for (let i = 0; i < firstDay; i++) calHtml += '<div></div>';
+    let monthDays = 0, monthTotal = 0;
+    for (let d = 1; d <= lastDate; d++) {
+      const dStr = y + '-' + String(mo+1).padStart(2,'0') + '-' + String(d).padStart(2,'0');
+      const cnt = getDayLog(dStr).length;
+      if (cnt > 0) { monthDays++; monthTotal += cnt; }
+      const cls = ['cal-day'];
+      if (dStr === todayStr) cls.push('is-today');
+      if (cnt > 0) cls.push('has-done');
+      calHtml += '<div class="' + cls.join(' ') + '" data-pick="' + dStr + '"><span>' + d + '</span>' + (cnt > 0 ? '<span class="cal-day-cnt">♥ ' + cnt + '개</span>' : '') + '</div>';
+    }
+    document.getElementById('calMonthStats').textContent = '운동한 날 ' + monthDays + '일 · 총 ' + monthTotal + '개';
+    const calGridEl = document.getElementById('calDaysGrid');
+    calGridEl.innerHTML = calHtml;
+    calGridEl.querySelectorAll('[data-pick]').forEach(el => {
+      el.addEventListener('click', () => {
+        const [yy, mm, dd2] = el.getAttribute('data-pick').split('-').map(Number);
+        selectedDate = new Date(yy, mm - 1, dd2);
+        currentNav = 'today';
+        sessionStorage.setItem('vn_nav', 'today');
+        syncAll();
+      });
+    });
+
+    // Week timetable
+    const todayId = dayIdOf(now);
+    const ttHtml = DAY_ORDER.map((id, idx) => {
+      const lbl = ['월','화','수','목','금','토','일'][idx];
+      return '<div class="tt-col' + (id === todayId ? ' is-today' : '') + '"><div class="tt-day">' + lbl + '</div><div class="tt-theme">' + DAY_THEME[id] + '</div></div>';
+    }).join('');
+    document.getElementById('weekTimetable').innerHTML = ttHtml;
+
+    // Stamp grid (20 slots)
+    const completedBoards = Math.floor(totalDays / 20);
+    document.getElementById('awardBoardTitle').textContent = '🎉 완성한 성실상판 ' + completedBoards + '장 (총 ' + totalDays + '개)';
+    let stHtml = '';
+    const ICONS = ['⭐', '🌈', '💗', '🍀', '🎀'];
+    for (let s = 1; s <= 20; s++) {
+      const filled = s <= (totalDays % 20 || (totalDays > 0 && totalDays % 20 === 0 ? 20 : 0));
+      const isGift = (s % 5 === 0);
+      const cls = ['stamp-slot'];
+      if (isGift) cls.push('is-gift');
+      if (filled) cls.push('filled');
+      const ico = filled ? ICONS[s % ICONS.length] : (isGift ? '🎁' : s);
+      stHtml += '<div class="' + cls.join(' ') + '"><span class="slot-ico">' + ico + '</span><span class="slot-sub">' + (filled ? '완료!' : (isGift ? s + '일 보상' : '')) + '</span></div>';
+    }
+    document.getElementById('stampGrid').innerHTML = stHtml;
+
+    // Badges
+    const awards = [
+      ['🌱', '새싹 성실상', '3일 연속 운동', stats.streak >= 3],
+      ['🥈', '반짝 성실상', '7일 연속 운동', stats.streak >= 7],
+      ['🥇', '황금 성실상', '14일 연속 운동', stats.streak >= 14],
+      ['👑', '성실왕 대상', '30일 연속 운동', stats.streak >= 30],
+      ['📚', '꾸준 성실상', '총 10일 운동', totalDays >= 10],
+      ['🎉', '성실상 완주상', '도장판 1장 완성', completedBoards >= 1],
+    ];
+    const unlocked = awards.filter(a => a[3]).length;
+    document.getElementById('awardUnlockedCnt').textContent = unlocked + ' / 6 달성';
+    document.getElementById('badgeGrid').innerHTML = awards.map(([ic, nm, sub, ok]) =>
+      '<div class="award-card' + (ok ? ' unlocked' : '') + '"><div style="font-size:24px;">' + ic + '</div><div style="font-size:13px;font-weight:800;margin-top:4px;">' + nm + '</div><div style="font-size:11px;color:var(--ink-muted);">' + sub + '</div></div>'
+    ).join('');
+
+    // Memo list
+    const memos = JSON.parse(localStorage.getItem('vn_memos') || '[]');
+    document.getElementById('memoList').innerHTML = memos.length === 0
+      ? '<div style="text-align:center;padding:24px;color:var(--ink-muted);font-size:13px;">아직 남긴 기록이 없어요. 오늘 운동한 느낌을 적어보세요!</div>'
+      : memos.map((mItem, i) => '<div class="memo-item"><div><div style="font-size:11px;color:var(--ink-muted);">' + mItem.date + '</div><div style="font-size:14px;font-weight:700;">' + mItem.text + '</div></div><button type="button" class="mini-chip-btn" data-delmemo="' + i + '">삭제</button></div>').join('');
+    document.querySelectorAll('[data-delmemo]').forEach(b => {
+      b.addEventListener('click', () => {
+        const arr = JSON.parse(localStorage.getItem('vn_memos') || '[]');
+        arr.splice(parseInt(b.getAttribute('data-delmemo'), 10), 1);
+        localStorage.setItem('vn_memos', JSON.stringify(arr));
+        syncAll();
+      });
+    });
+  }
+
+  // Events
+  document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => {
+    currentNav = b.getAttribute('data-nav');
+    sessionStorage.setItem('vn_nav', currentNav);
+    syncAll();
+  }));
+  document.getElementById('heroGoalBar').addEventListener('click', () => { currentNav = 'board'; sessionStorage.setItem('vn_nav', 'board'); syncAll(); });
+  document.getElementById('goAwardCard').addEventListener('click', () => { currentNav = 'award'; sessionStorage.setItem('vn_nav', 'award'); syncAll(); });
+  document.getElementById('goCalCard').addEventListener('click', () => { currentNav = 'cal'; sessionStorage.setItem('vn_nav', 'cal'); syncAll(); });
+
+  document.getElementById('prevDayBtn').addEventListener('click', () => { selectedDate.setDate(selectedDate.getDate() - 1); syncAll(); });
+  document.getElementById('nextDayBtn').addEventListener('click', () => { selectedDate.setDate(selectedDate.getDate() + 1); syncAll(); });
+
+  document.getElementById('btnOneOnly').addEventListener('click', () => {
+    const s = fmtDate(selectedDate);
+    if (localStorage.getItem('vn_one_' + s) === '1') localStorage.removeItem('vn_one_' + s);
+    else { localStorage.setItem('vn_one_' + s, '1'); localStorage.removeItem('vn_rest_' + s); }
+    syncAll();
+  });
+  document.getElementById('btnRestDay').addEventListener('click', () => {
+    const s = fmtDate(selectedDate);
+    if (localStorage.getItem('vn_rest_' + s) === '1') localStorage.removeItem('vn_rest_' + s);
+    else { localStorage.setItem('vn_rest_' + s, '1'); localStorage.removeItem('vn_one_' + s); }
+    syncAll();
+  });
+
+  document.querySelectorAll('#todayFilterRow .chip-btn').forEach(b => b.addEventListener('click', () => {
+    currentTodayFilter = b.getAttribute('data-tfilter');
+    sessionStorage.setItem('vn_tfilter', currentTodayFilter);
+    syncAll();
+  }));
+  document.querySelectorAll('.week-pill').forEach(b => b.addEventListener('click', () => {
+    currentWeek = b.getAttribute('data-week');
+    sessionStorage.setItem('vn_week', currentWeek);
+    syncAll();
+  }));
+  document.querySelectorAll('.level-btn').forEach(b => b.addEventListener('click', () => {
+    currentLevel = b.getAttribute('data-level');
+    sessionStorage.setItem('vn_level', currentLevel);
+    syncAll();
+  }));
+  document.querySelectorAll('#boardCatRow .chip-btn').forEach(b => b.addEventListener('click', () => {
+    currentBoardCat = b.getAttribute('data-bcat');
+    sessionStorage.setItem('vn_bcat', currentBoardCat);
+    syncAll();
+  }));
+
+  allPoolCards.forEach(card => {
+    card.querySelector('.check-btn').addEventListener('click', () => {
+      toggleCardDone(card.getAttribute('data-active-key'), fmtDate(selectedDate));
+    });
+  });
+
+  // Stopwatch timer
+  let sec = 0, tInt = null;
+  const timerBox = document.getElementById('timerBox');
+  const timerClock = document.getElementById('timerClock');
+  const timerStartBtn = document.getElementById('timerStartBtn');
+  document.getElementById('timerToggleBtn').addEventListener('click', () => { timerBox.hidden = !timerBox.hidden; });
+  timerStartBtn.addEventListener('click', () => {
+    if (tInt) { clearInterval(tInt); tInt = null; timerStartBtn.textContent = '시작'; }
+    else {
+      timerStartBtn.textContent = '일시정지';
+      tInt = setInterval(() => {
+        sec++;
+        timerClock.textContent = String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0');
+      }, 1000);
+    }
+  });
+  document.getElementById('timerResetBtn').addEventListener('click', () => {
+    clearInterval(tInt); tInt = null; sec = 0; timerClock.textContent = '00:00'; timerStartBtn.textContent = '시작';
+  });
+
+  // Memo form
+  document.getElementById('memoForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('memoInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const arr = JSON.parse(localStorage.getItem('vn_memos') || '[]');
+    arr.unshift({ date: fmtDate(selectedDate), text: txt });
+    localStorage.setItem('vn_memos', JSON.stringify(arr));
+    inp.value = '';
+    showToast('오늘 기록 저장 완료! 📸');
+    syncAll();
+  });
+
+  syncAll();
+})();
+</script>
+</body>
+</html>
